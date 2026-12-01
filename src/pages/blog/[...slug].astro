@@ -1,0 +1,26 @@
+---
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  return (await getCollection('articles')).map((entry) => ({
+    params: { slug: String(entry.data.slug || entry.id) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<html lang="en">
+  <head>
+    <title>{entry.data.title}</title>
+    <meta name="description" content={entry.data.excerpt || ''} />
+  </head>
+  <body>
+    <main>
+      <h1>{entry.data.title}</h1>
+      <Content />
+    </main>
+  </body>
+</html>
